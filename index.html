@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Role Based Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        .message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    
+    <select id="role">
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+    </select>
+
+    <input type="number" id="number" placeholder="Enter Phone Number" required>
+
+    <button onclick="login()">Submit</button>
+
+    <div class="message" id="output"></div>
+</div>
+
+<script>
+    function login() {
+        let name = document.getElementById("name").value;
+        let password = document.getElementById("password").value;
+        let role = document.getElementById("role").value;
+        let number = document.getElementById("number").value;
+        let output = document.getElementById("output");
+
+        if (name === "" || password === "" || role === "" || number === "") {
+            output.style.color = "red";
+            output.innerHTML = "Please fill all fields!";
+            return;
+        }
+
+        if (role === "admin") {
+            output.style.color = "green";
+            output.innerHTML = "Welcome Admin " + name + "! You have full access.";
+        } else if (role === "user") {
+            output.style.color = "blue";
+            output.innerHTML = "Welcome User " + name + "! You have limited access.";
+        }
+    }
+</script>
+
+</body>
+</html>
